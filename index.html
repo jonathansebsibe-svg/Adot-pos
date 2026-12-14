@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554"><link rel="manifest" href="manifest.json">
+<title>ADOT LIYU KURT & KITFO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#101010;color:#f5f0e2}
+header{background:#080808;color:#f5d77a;padding:18px 16px;border-bottom:2px solid #b89135}h1{font-size:20px;margin:0 0 5px}header p{margin:0;color:#d8c38a;font-size:13px}
+main{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+button,select,input{font:inherit;border-radius:9px;border:1px solid #8c6b29;padding:10px;background:#242424;color:#f5f0e2}
+button{cursor:pointer}.tab.active,.primary{background:#b89135;color:#111;border-color:#d8b45a;font-weight:bold}
+.panel{background:#1b1b1b;border:1px solid #6f5724;border-radius:13px;padding:14px;margin-bottom:12px;color:#f5f0e2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.item{padding:12px;text-align:left}.item b{display:block;margin-bottom:5px}.muted{color:#c4b78f;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #6f5724}
+.total{font-size:22px;font-weight:bold;text-align:right;margin-top:12px}
+.hidden{display:none}.danger{color:#b91c1c}.small{padding:5px 8px}
+@media(min-width:700px){.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}}
+
+#loginGate{position:fixed;inset:0;background:#101010;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+#loginCard{width:min(440px,100%);background:#1b1b1b;color:#f5f0e2;border:1px solid #b89135;border-radius:16px;padding:22px;box-shadow:0 10px 35px #0008}
+#loginCard h2{margin-top:0;color:#d8b45a}#loginCard input{width:100%;margin:6px 0 12px}
+#loginMsg{color:#b91c1c;font-size:13px;min-height:18px}
+#sessionBar{display:flex;justify-content:space-between;align-items:center;gap:8px;color:white;margin-top:10px;font-size:13px}
+#staffList p{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Screenshot-inspired clean ADOT dashboard */
+body{background:#f5f7fb;color:#172033;padding-bottom:104px;font-family:Arial,sans-serif}
+header{background:#fff;color:#30364a;border-bottom:1px solid #e7eaf1;box-shadow:0 2px 10px #18233a0a}
+header p{color:#7d8798}main{max-width:1000px;padding:16px}.panel{background:#fff;color:#172033;border:1px solid #e7eaf1;border-radius:22px;box-shadow:0 2px 8px #15213a05;padding:18px;margin-bottom:16px}
+button,select,input{background:#f8f9fc;color:#273247;border:1px solid #e1e6ef;border-radius:14px;padding:12px}
+button.primary,.primary{background:#5145e8;color:white;border-color:#5145e8}.muted{color:#8993a4}.bottomNav{position:fixed;z-index:1000;bottom:0;left:0;right:0;margin:0;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e6eaf1;box-shadow:0 -5px 20px #1d2a440c;display:flex;justify-content:space-around;gap:4px;flex-wrap:nowrap}
+.bottomNav .tab{flex:1;min-width:0;border:0;background:transparent;color:#8993a4;padding:10px 4px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:16px}.bottomNav .tab span{font-size:21px;font-weight:bold}.bottomNav .tab.active{background:#efefff;color:#5145e8}
+.dashboardFilter h3{font-size:15px;color:#68758a;margin:4px 0 14px}.dashboardFilter .row{align-items:center}.dashboardFilter input{flex:2;min-width:120px}.dashboardGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}.metric{background:#fff;border:1px solid #e7eaf1;border-radius:24px;padding:18px 16px;min-height:145px;box-shadow:0 2px 8px #15213a05}.metricHead{font-size:13px;font-weight:bold;color:#9aa4b4;display:flex;justify-content:space-between;align-items:center;gap:6px}.metricHead span{background:#f0efff;color:#5145e8;padding:9px;border-radius:12px;font-size:18px}.metric strong{display:block;font-size:25px;margin:14px 0 4px;color:#151d30}.metric strong.green{color:#07865f}.metric strong.purple{color:#5145e8}.metric small{font-size:12px;color:#9aa4b4}.metric small:first-letter{color:inherit}.quickPanel{padding:14px}.quickGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px}.quick{min-height:76px;display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:row;background:#fff;color:#5145c9;font-weight:bold;border:1px solid #e4e7ef;line-height:1.25}.quick.primary{background:#5145e8;color:#fff}.quick.danger{background:#fff4f6;color:#bd3155;border-color:#f6dce3}.splitTitle{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:16px;margin:22px 4px 12px}.splitTitle small{font-size:12px;color:#98a2b2;font-weight:normal}.splitRows{display:grid;gap:8px}.splitRow{display:flex;justify-content:space-between;gap:10px;padding:12px;background:#f8f9fc;border-radius:12px;color:#526075}.splitRow b{color:#182238}.hidden{display:none!important}
+@media(min-width:700px){.dashboardGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.bottomNav{left:50%;right:auto;transform:translateX(-50%);width:min(850px,100%);border:1px solid #e7eaf1;border-radius:20px 20px 0 0}}
+@media(max-width:390px){.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:14px 12px}.metric strong{font-size:22px}.bottomNav .tab{font-size:10px}}
+
+.stationOrderAction{width:100%;font-size:20px!important;font-weight:800;padding:17px!important;background:#5145e8!important;color:#fff!important;border-radius:16px!important}.stationStatus{font-size:18px;font-weight:800;color:#5145e8}
+</style></head>
+<body>\n
+<div id="loginGate"><div id="loginCard">
+<h2>ADOT LIYU KURT & KITFO</h2><div id="loginContent"></div><div id="loginMsg"></div>
+</div></div>
+
+<header><h1>ADOT LIYU KURT & KITFO</h1><p>Restaurant & Bar • Offline system</p><div id="sessionBar" class="hidden"><span id="sessionName"></span><button id="logoutBtn" class="small">ውጣ / Logout</button></div></header>
+<main>
+<div class="tabs bottomNav">
+<button class="tab active" data-tab="home"><span>⌂</span>Home</button>
+<button class="tab" data-tab="orders"><span>＋</span>Orders</button>
+<button class="tab stationOnly hidden" data-tab="station"><span>▣</span>Station Orders</button>
+<button class="tab" data-tab="bank"><span>▥</span>Bank</button>
+<button class="tab cashierOnly hidden" data-tab="cashier"><span>▣</span>Cashier</button>
+<button class="tab" data-tab="reports"><span>◔</span>Sales Report</button>
+<button class="tab" data-tab="menu"><span>☷</span>Manage</button>
+<button class="tab adminOnly hidden" data-tab="staff"><span>♙</span>Users</button>
+</div>
+<section id="home">
+<div class="panel dashboardFilter">
+<h3>FILTER HOME BY DATE</h3>
+<div class="row"><input id="homeDate" type="date"><button class="primary" id="applyHomeDate">Apply</button><button id="todayHomeDate">Today</button></div>
+<p class="muted" id="homeDateLabel">Showing: Today</p>
+</div>
+<div class="dashboardGrid">
+<div class="metric"><div class="metricHead">GROSS SALES <span>⌁</span></div><strong id="grossSales">0 ETB</strong><small id="itemsSold">0 items sold</small></div>
+<div class="metric"><div class="metricHead">CASH COLLECTED <span>▣</span></div><strong class="green" id="cashCollected">0 ETB</strong><small>Drawer physical cash</small></div>
+<div class="metric"><div class="metricHead">MOBILE BANKING <span>▯</span></div><strong class="purple" id="mobileBanking">0 ETB</strong><small id="bankTransfers">0 bank transfers</small></div>
+<div class="metric"><div class="metricHead">NET VARIANCE <span>⚖</span></div><strong class="green" id="netVariance">0 ETB</strong><small id="varianceLabel">Exact Match Balanced</small></div>
+</div>
+<div class="panel quickPanel">
+<div class="quickGrid">
+<button class="quick primary" data-go="menu">⊕ <b>Create Item</b></button>
+<button class="quick" data-go="menu">▣ <b>Create Category</b></button>
+<button class="quick adminOnly hidden" data-go="staff">♙ <b>Create User</b></button>
+<button class="quick" data-go="menu">♜ <b>Manage Items</b></button>
+<button class="quick" data-go="menu">▤ <b>Manage Category</b></button>
+<button class="quick danger" data-go="reports">⊘ <b>Void Order</b></button>
+</div>
+<h3 class="splitTitle">Payment Channel Split <small id="splitCount">0 Categories • 0 Menu Items</small></h3>
+<div id="paymentSplit" class="splitRows"></div>
+</div>
+</section>
+<section id="bank" class="hidden"><div class="panel"><h3>Bank Reconciliation</h3><p class="muted">የተመዘገቡ የባንክ እና የሞባይል ክፍያዎች ከታች ይታያሉ።</p><div id="bankReport"></div></div></section>
+<section id="orders">
+<div class="panel">
+<div class="row"><label>ክፍል <select id="category"><option>Food</option><option>Bar</option><option>VIP Bar</option><option>Meat</option></select></label>
+<label>ጠረጴዛ <input id="tableNo" placeholder="ለምሳሌ 1"></label>
+<label>አስተናጋጅ <input id="waiter" value="" readonly placeholder="በLogin ስም ይሞላል"></label></div>
+</div>
+<div class="layout"><div class="panel"><h3>ምናሌ</h3><div id="items" class="grid"></div></div>
+<div class="panel"><h3>የተመረጡ እቃዎች</h3><div id="cart"></div>
+<div class="total">ድምር: <span id="total">0</span> ብር</div>
+<div class="row" style="margin-top:12px"><button class="primary" id="save">ትዕዛዝ መዝግብ (Unpaid)</button></div>
+</div></div></section>
+<section id="station" class="hidden"><div class="panel"><h3 id="stationTitle">Station Orders</h3><p class="muted">ACCEPT → PREPARING → READY</p><div id="stationOrders"></div></div></section>
+<section id="cashier" class="hidden"><div class="panel"><h3>ያልተከፈሉ ትዕዛዞች / Unpaid Orders</h3><p class="muted">ካሺየሩ ያልተከፈሉ ትዕዛዞችን ብቻ ይቀበላል። አንድ ትዕዛዝ አንዴ ከተከፈለ ዳግም መክፈል አይቻልም።</p><div id="unpaidOrders"></div></div><div class="panel"><h3>የተከፈሉ ትዕዛዞች / Paid Orders</h3><div id="paidOrders"></div></div></section>
+<section id="reports" class="hidden"><div class="panel"><h3>የዛሬ ሪፖርት</h3><div id="report"></div></div><div class="panel adminOnly hidden"><h3>የተመዘገቡ ትዕዛዞች / Admin Control</h3><p class="muted">Admin ትዕዛዝን ማስረዝ ይችላል። ለሂሳብ መዝገብ ሲባል በቋሚነት አይጠፋም፤ እንደተሰረዘ ይመዘገባል።</p><div id="orderHistory"></div></div></section>
+<section id="staff" class="hidden adminOnly"><div class="panel"><h3>የሰራተኞች መለያ ፍጠር</h3>
+<p class="muted">Admin 15 Waiters፣ 2 Cashiers እና Kitchen፣ Bar፣ VIP Bar፣ Meat የStation መለያዎችን መፍጠር ይችላል። ሰራተኛው በመጀመሪያ መግቢያ የራሱን Password ይቀይራል።</p>
+<div class="row"><select id="staffRole"><option value="waiter">Waiter</option><option value="cashier">Cashier</option><option value="kitchen">Kitchen</option><option value="bar">Bar</option><option value="vipbar">VIP Bar</option><option value="meat">Meat Section</option></select><input id="staffUser" placeholder="Username"><input id="staffPass" type="password" placeholder="Temporary password"><button class="primary" id="createStaff">መለያ ፍጠር</button></div><div id="staffList"></div></div></section>
+<section id="menu" class="hidden"><div class="panel"><h3>አዲስ እቃ ጨምር</h3><div class="row"><select id="newCat"><option>Food</option><option>Bar</option><option>VIP Bar</option><option>Meat</option></select><input id="newName" placeholder="የእቃው ስም"><input id="newPrice" type="number" min="0" placeholder="ዋጋ"><button class="primary" id="addItem">ጨምር</button></div><p class="muted">ይህ ሙከራ ስሪት ነው፤ የምናሌ ለውጦች በዚህ መሣሪያ ላይ ይቀመጣሉ።</p><div id="menuList"></div></div></section>
+<p class="muted" id="connectionInfo">LAN ሲስተም፡ ሁሉም መሣሪያዎች ከካሺየር ኮምፒውተር ተመሳሳይ Wi-Fi ላይ ይገናኙ።</p>
+</main>
+<script type="module">
+// Load shared LAN data before the POS interface starts.
+const LAN_API = location.protocol.startsWith("http") ? "/api/state" : null;
+let lanReady = false, lanSyncBusy = false;
+async function lanLoad(){ if(!LAN_API) return; try { const r=await fetch(LAN_API,{cache:"no-store"}); if(!r.ok) throw new Error("server"); const data=await r.json(); for(const k of ["adot_menu","adot_orders","adot_users"]) if(data[k]!==undefined) localStorage.setItem(k,JSON.stringify(data[k])); lanReady=true; } catch(e){ console.warn("ADOT LAN server not reachable",e); } }
+await lanLoad();
+async function lanSave(key,value){ if(!LAN_API || !lanReady) return; try { await fetch(LAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,value})}); } catch(e){ console.warn("ADOT sync failed",e); } }
+const defaults=[
+['Food','ጥብስ',600],['Food','ድለት',500],['Food','ጥብስ ፍ',500],['Food','በያይነት',300],['Food','ተጋቢኖ',300],['Food','ጎመን ጥ',400],['Food','ሽሮ',250],['Food','ሀፍ ሀፍ',400],
+['Bar','Single',70],['Bar','Beer',120],['Bar','Bedele',130],['Bar','Soft drink',70],['Bar','Water 1L',70],['Bar','Water 0.5L',60],['Bar','Shot',100],['Bar','Awash',1000],['Bar','Alcohol',150]];
+let menu=JSON.parse(localStorage.getItem('adot_menu')||'null')||defaults;
+let orders=JSON.parse(localStorage.getItem('adot_orders')||'[]'),cart=[];
+let lastLanSignature='';
+if(LAN_API){setInterval(async()=>{if(!lanReady||lanSyncBusy)return;try{const r=await fetch(LAN_API,{cache:'no-store'});if(!r.ok)return;const d=await r.json();const sig=JSON.stringify([d.adot_menu,d.adot_orders,d.adot_users]);if(sig===lastLanSignature)return;lastLanSignature=sig;let changed=false;if(d.adot_menu){const v=JSON.stringify(d.adot_menu);if(v!==JSON.stringify(menu)){menu=d.adot_menu;localStorage.setItem('adot_menu',v);changed=true}}if(d.adot_orders){const v=JSON.stringify(d.adot_orders);if(v!==JSON.stringify(orders)){const oldOrders=orders;orders=d.adot_orders;notifyReadyOrders(oldOrders,orders);localStorage.setItem('adot_orders',v);changed=true}}if(d.adot_users)localStorage.setItem('adot_users',JSON.stringify(d.adot_users));if(changed){renderItems();if(currentUser){if($('station')&&!$('station').classList.contains('hidden'))renderStation();if($('cashier')&&!$('cashier').classList.contains('hidden'))renderCashier();if($('reports')&&!$('reports').classList.contains('hidden'))renderReport();if($('menu')&&!$('menu').classList.contains('hidden'))renderMenu()}}}catch(e){}},2500)}
+// Keep older records safe: orders with an existing payment method are treated as already paid.
+orders.forEach(o=>{if(!o.status)o.status=o.payment?'paid':'unpaid';if(!o.stationStates){o.stationStates={};(o.items||[]).forEach(x=>{const role=({'Food':'kitchen','Bar':'bar','VIP Bar':'vipbar','Meat':'meat'})[x[0]]||'kitchen';o.stationStates[role]=o.stationStates[role]||'PENDING'})}});
+const $=id=>document.getElementById(id), money=n=>Number(n).toLocaleString('en-US');
+function persist(){localStorage.setItem('adot_menu',JSON.stringify(menu));localStorage.setItem('adot_orders',JSON.stringify(orders));lanSave('adot_menu',menu);lanSave('adot_orders',orders)}
+function renderItems(){ $('items').innerHTML='';menu.filter(x=>x[0]===$('category').value).forEach((x,i)=>{let b=document.createElement('button');b.className='item';b.innerHTML='<b>'+x[1]+'</b><span class="muted">'+money(x[2])+' ብር</span>';b.onclick=()=>{let old=cart.find(c=>c[1]===x[1]);if(old)old[3]++;else cart.push([x[0],x[1],x[2],1]);renderCart()};$('items').append(b)})}
+function renderCart(){$('cart').innerHTML=cart.length?'':'<p class="muted">እቃ አልተመረጠም</p>';cart.forEach((x,i)=>{let d=document.createElement('div');d.className='row';d.innerHTML='<span>'+x[1]+' × '+x[3]+'</span><b>'+money(x[2]*x[3])+'</b><button class="small" aria-label="remove">−</button>';d.querySelector('button').onclick=()=>{x[3]--;if(x[3]<=0)cart.splice(i,1);renderCart()};$('cart').append(d)});$('total').textContent=money(cart.reduce((s,x)=>s+x[2]*x[3],0))}
+function renderReport(){let today=new Date().toLocaleDateString();let todays=orders.filter(o=>o.date===today&&!o.voided),paid=todays.filter(o=>o.status==='paid'),unpaid=todays.filter(o=>o.status!=='paid'),sum=paid.reduce((s,o)=>s+o.total,0),pending=unpaid.reduce((s,o)=>s+o.total,0);$('report').innerHTML='<p>የዛሬ ትዕዛዞች: <b>'+todays.length+'</b></p><p>የተከፈለ ሽያጭ: <b>'+money(sum)+' ብር</b></p><p>ያልተከፈለ ሂሳብ: <b>'+money(pending)+' ብር</b></p>'+['Cash','CBE/Bank','Telebirr'].map(p=>'<p>'+p+': '+money(paid.filter(o=>o.payment===p).reduce((s,o)=>s+o.total,0))+' ብር</p>').join('');const ranks={};(readUsers?readUsers().filter(u=>u.role==='waiter').forEach(u=>ranks[u.username]=0):null);todays.forEach(o=>{if(o.voided)return;const w=o.waiter||'—';ranks[w]=(ranks[w]||0)+1});const rankRows=Object.entries(ranks).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));$('report').innerHTML+='<h3>የዛሬ Waiter Ranking</h3>'+ (rankRows.length?'<table><thead><tr><th>Rank</th><th>Waiter</th><th>Orders</th></tr></thead><tbody>'+rankRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">No orders yet</p>');renderOrderHistory()}
+function renderCashier(){let unpaid=orders.map((o,i)=>({...o,_i:i})).filter(o=>!o.voided&&o.status!=='paid');let paid=orders.map((o,i)=>({...o,_i:i})).filter(o=>!o.voided&&o.status==='paid');const details=o=>'<div class="panel"><b>ትዕዛዝ #'+o.id+'</b> · '+o.date+'<p>አስተናጋጅ: '+(o.waiter||'—')+' | ጠረጴዛ: '+(o.table||'—')+'</p><p>'+o.items.map(x=>x[1]+' × '+x[3]+' = '+money(x[2]*x[3])+' ብር').join('<br>')+'</p><p><b>ጠቅላላ: '+money(o.total)+' ብር</b></p>'+ (o.status==='paid'?'<p>የክፍያ ዘዴ: '+o.payment+' · ተከፍሏል</p>':'<div class="row"><select data-method="'+o._i+'"><option>Cash</option><option>CBE/Bank</option><option>Telebirr</option></select><button class="primary" data-pay="'+o._i+'">ክፍያ ተቀበል</button></div>')+'</div>'; $('unpaidOrders').innerHTML=unpaid.map(details).join('')||'<p class="muted">ያልተከፈለ ትዕዛዝ የለም።</p>';$('paidOrders').innerHTML=paid.slice().reverse().map(details).join('')||'<p class="muted">ገና ክፍያ አልተፈጸመም።</p>';$('cashier').querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.pay),o=orders[i];if(!o||o.voided||o.status==='paid'){alert('ይህ ትዕዛዝ ተከፍሏል ወይም አይገኝም።');renderCashier();return}if(!confirm('የ '+money(o.total)+' ብር ክፍያ ተቀብለዋል?'))return;o.payment=$('cashier').querySelector('[data-method="'+i+'"]').value;o.status='paid';o.paidAt=new Date().toLocaleString();o.paidBy=currentUser.username;o.updatedAt=Date.now();persist();renderCashier();renderReport();alert('ክፍያው ተመዝግቧል።')})}
+
+function renderOrderHistory(){let box=$('orderHistory');if(!box)return;if(!currentUser||currentUser.role!=='admin'){box.innerHTML='';return}if(!orders.length){box.innerHTML='<p class="muted">ገና ትዕዛዝ አልተመዘገበም።</p>';return}box.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>ቀን</th><th>ጠረጴዛ</th><th>አስተናጋጅ</th><th>ድምር</th><th>ሁኔታ</th><th>እርምጃ</th></tr></thead><tbody>'+orders.map((o,i)=>'<tr><td>'+o.date+'</td><td>'+((o.table||'—').toString())+'</td><td>'+((o.waiter||'—').toString())+'</td><td>'+money(o.total)+' ብር</td><td>'+(o.voided?'ተሰርዟል':(o.status==='paid'?'ተከፍሏል':'ያልተከፈለ'))+'</td><td>'+(o.voided?'<span class="muted">የተሰረዘ</span>':'<button class="small danger" data-cancel-order="'+i+'">ትዕዛዝ ሰርዝ</button>')+'</td></tr>').join('')+'</tbody></table></div>';box.querySelectorAll('[data-cancel-order]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.cancelOrder),o=orders[i];if(!o||o.voided)return;let reason=prompt('ትዕዛዙን ለመሰረዝ ምክንያት ያስገቡ:');if(reason===null)return;if(!reason.trim()){alert('እባክዎ የስረዛ ምክንያት ያስገቡ');return}if(!confirm('ይህን ትዕዛዝ መሰረዝ ይፈልጋሉ?'))return;o.voided=true;o.voidReason=reason.trim();o.voidedAt=new Date().toLocaleString();o.voidedBy=currentUser.username;o.updatedAt=Date.now();persist();renderReport()})}
+function renderMenu(){$('menuList').innerHTML=menu.map((x,i)=>'<p>'+x[0]+' — '+x[1]+' — '+money(x[2])+' ብር <button class="small danger" data-i="'+i+'">አጥፋ</button></p>').join('');$('menuList').querySelectorAll('button').forEach(b=>b.onclick=()=>{menu.splice(+b.dataset.i,1);persist();renderItems();renderMenu()})}
+
+function dateKey(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function selectedHomeDate(){return $('homeDate')?.value||dateKey(new Date())}
+function renderHome(){
+ const key=selectedHomeDate(),[yy,mm,dd]=key.split('-').map(Number),d=new Date(yy,mm-1,dd),display=d.toLocaleDateString();
+ $('homeDateLabel').textContent='Showing: '+(key===dateKey(new Date())?'Today':'Selected date')+' ('+key+')';
+ const dayOrders=orders.filter(o=>o.date===display).filter(o=>!o.voided);
+ const paid=dayOrders.filter(o=>o.status==='paid'),gross=paid.reduce((a,o)=>a+Number(o.total||0),0),cash=paid.filter(o=>o.payment==='Cash').reduce((a,o)=>a+Number(o.total||0),0),mobile=paid.filter(o=>['CBE/Bank','Telebirr'].includes(o.payment)).reduce((a,o)=>a+Number(o.total||0),0),transfers=paid.filter(o=>['CBE/Bank','Telebirr'].includes(o.payment)).length,items=paid.reduce((a,o)=>a+(o.items||[]).reduce((n,x)=>n+Number(x[3]||0),0),0);
+ $('grossSales').textContent=money(gross)+' ETB';$('cashCollected').textContent=money(cash)+' ETB';$('mobileBanking').textContent=money(mobile)+' ETB';$('netVariance').textContent=money(gross-cash-mobile)+' ETB';$('itemsSold').textContent=items+' items sold';$('bankTransfers').textContent=transfers+' bank transfers';$('varianceLabel').textContent=(gross-cash-mobile===0?'Exact Match Balanced':'Check payment entries');
+ $('splitCount').textContent=new Set(menu.map(x=>x[0])).size+' Categories • '+menu.length+' Menu Items';
+ const channels=['Cash','CBE/Bank','Telebirr'];$('paymentSplit').innerHTML=channels.map(ch=>'<div class="splitRow"><span>'+ch+'</span><b>'+money(paid.filter(o=>o.payment===ch).reduce((a,o)=>a+Number(o.total||0),0))+' ETB</b></div>').join('');
+ $('bankReport').innerHTML=paid.filter(o=>['CBE/Bank','Telebirr'].includes(o.payment)).map(o=>'<div class="splitRow"><span>#'+o.id+' · '+(o.waiter||'')+' · '+o.payment+'</span><b>'+money(o.total)+' ETB</b></div>').join('')||'<p class="muted">በዚህ ቀን የባንክ ክፍያ የለም።</p>';
+}
+$('homeDate').value=dateKey(new Date());$('applyHomeDate').onclick=renderHome;$('todayHomeDate').onclick=()=>{$('homeDate').value=dateKey(new Date());renderHome()};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.go)));
+$('category').onchange=renderItems;
+function stationForCategory(cat){return ({'Food':'kitchen','Bar':'bar','VIP Bar':'vipbar','Meat':'meat'})[cat]||'kitchen'}
+function stationLabel(role){return ({kitchen:'KITCHEN',bar:'BAR','vipbar':'VIP BAR',meat:'MEAT SECTION'})[role]||role}
+function renderStation(){
+ if(!currentUser||!['kitchen','bar','vipbar','meat'].includes(currentUser.role))return;
+ const role=currentUser.role, cats=Object.keys({Food:1,Bar:1,'VIP Bar':1,Meat:1}).filter(c=>stationForCategory(c)===role);
+ $('stationTitle').textContent=stationLabel(role)+' ORDERS';
+ const rows=[];
+ orders.filter(o=>!o.voided).slice().reverse().forEach(o=>{
+  const items=(o.items||[]).filter(x=>cats.includes(x[0])); if(!items.length)return;
+  const st=(o.stationStates||{}); const status=st[role]||'PENDING';
+  const next=status==='PENDING'?'ACCEPT':status==='ACCEPTED'?'PREPARING':status==='PREPARING'?'READY':null;
+  rows.push('<div class="panel"><h3>Order #'+o.id+' · Table '+(o.table||'—')+'</h3><p>Waiter: <b>'+o.waiter+'</b> · '+o.date+' '+o.time+'</p>'+items.map(x=>'<p style="font-size:19px"><b>'+x[1]+' × '+x[3]+'</b></p>').join('')+'<p class="stationStatus">Status: '+status+'</p>'+(next?'<button class="primary stationOrderAction" data-station-order="'+o.id+'" data-next="'+next+'">'+next+'</button>':'<p class="muted">READY — Waiter notified</p>')+'</div>');
+ });
+ $('stationOrders').innerHTML=rows.join('')||'<p class="muted">አዲስ ትዕዛዝ የለም።</p>';
+ $('stationOrders').querySelectorAll('[data-station-order]').forEach(b=>b.onclick=()=>{
+  const o=orders.find(x=>String(x.id)===b.dataset.stationOrder); if(!o)return;
+  o.stationStates=o.stationStates||{};o.stationUpdatedAt=o.stationUpdatedAt||{};o.stationStates[role]=b.dataset.next;o.stationUpdatedAt[role]=Date.now();o.updatedAt=Date.now();persist();renderStation();
+ });
+}
+function notifyReadyOrders(previous,current){
+ if(!currentUser||currentUser.role!=='waiter')return;
+ const ready=[];
+ current.forEach(o=>{if(o.waiter!==currentUser.username)return;const old=previous.find(x=>String(x.id)===String(o.id));for(const [role,status] of Object.entries(o.stationStates||{})){if(status==='READY'&&(!old||!old.stationStates||old.stationStates[role]!=='READY'))ready.push('#'+o.id+' '+stationLabel(role));}});
+ if(ready.length){alert('READY! ትዕዛዝ ዝግጁ ሆኗል: '+ready.join(', '));}
+}
+$('save').onclick=()=>{if(!cart.length){alert('እባክዎ እቃ ይምረጡ');return}if(!currentUser){alert('እባክዎ Login ያድርጉ');return}let total=cart.reduce((s,x)=>s+x[2]*x[3],0);let stationStates={};cart.forEach(x=>stationStates[stationForCategory(x[0])] = 'PENDING');let order={id:Date.now(),date:new Date().toLocaleDateString(),time:new Date().toLocaleTimeString(),table:$('tableNo').value,waiter:currentUser.username,items:cart.map(x=>[...x]),total,status:'unpaid',payment:null,stationStates,updatedAt:Date.now()};orders.push(order);persist();cart=[];renderCart();alert('ትዕዛዙ ተመዝግቧል። Kitchen/Bar/VIP Bar/Meat በየራሳቸው ስክሪን ያዩታል።');};
+$('addItem').onclick=()=>{let name=$('newName').value.trim(),price=Number($('newPrice').value);if(!name||price<0||!Number.isFinite(price)){alert('ስምና ዋጋ ያስገቡ');return}menu.push([$('newCat').value,name,price]);persist();$('newName').value='';$('newPrice').value='';renderMenu();renderItems()};
+
+// Offline local-device login. This is a convenience lock, not server-grade security.
+let currentUser=null;
+const readUsers=()=>JSON.parse(localStorage.getItem('adot_users')||'[]');
+const writeUsers=u=>{localStorage.setItem('adot_users',JSON.stringify(u));lanSave('adot_users',u)};
+function showLogin(){
+ $('loginGate').style.display='flex'; $('sessionBar').classList.add('hidden');
+ const users=readUsers(), hasAdmin=users.some(u=>u.role==='admin');
+ if(!hasAdmin){
+  $('loginContent').innerHTML='<h3>Admin መጀመሪያ ያዘጋጁ</h3><label>Admin Username</label><input id="firstAdmin" value="admin"><label>Admin Password</label><input id="firstPass" type="password" placeholder="ጠንካራ Password"><label>Password ድገም</label><input id="firstPass2" type="password"><button class="primary" id="setupAdmin" style="width:100%">Admin ፍጠር</button>';
+  $('setupAdmin').onclick=()=>{let username=$('firstAdmin').value.trim(),p=$('firstPass').value,p2=$('firstPass2').value;if(!username||p.length<6||p!==p2){$('loginMsg').textContent='Username ያስገቡ፤ Password ቢያንስ 6 ፊደል እና ተመሳሳይ መሆን አለበት';return}writeUsers([{username,password:p,role:'admin',mustChange:false}]);$('loginMsg').textContent='';showLogin()};
+ }else{
+  $('loginContent').innerHTML='<h3>ወደ ሲስተሙ ይግቡ</h3><label>Username</label><input id="loginUser" autocomplete="username"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password"><button class="primary" id="loginBtn" style="width:100%">Login</button>';
+  $('loginBtn').onclick=doLogin;
+  $('loginPass').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+ }
+}
+function doLogin(){
+ const username=$('loginUser').value.trim(),password=$('loginPass').value;
+ const u=readUsers().find(x=>x.username.toLowerCase()===username.toLowerCase()&&x.password===password);
+ if(!u){$('loginMsg').textContent='Username ወይም Password ትክክል አይደለም';return}
+ currentUser=u;$('loginGate').style.display='none';$('sessionBar').classList.remove('hidden');
+ $('sessionName').textContent='Logged in: '+u.username+' ('+u.role+')';
+ $('waiter').value=u.role==='waiter'?u.username:'';
+ document.querySelectorAll('.adminOnly').forEach(e=>e.classList.toggle('hidden',u.role!=='admin'));
+ document.querySelectorAll('.cashierOnly').forEach(e=>e.classList.toggle('hidden',!['admin','cashier'].includes(u.role)));
+ document.querySelectorAll('.tab').forEach(b=>{if(u.role==='waiter')b.classList.toggle('hidden',!['orders'].includes(b.dataset.tab));else if(u.role==='cashier')b.classList.toggle('hidden',!['cashier','reports','bank'].includes(b.dataset.tab));else if(['kitchen','bar','vipbar','meat'].includes(u.role))b.classList.toggle('hidden',b.dataset.tab!=='station');else b.classList.remove('hidden')});
+ document.querySelectorAll('.stationOnly').forEach(e=>e.classList.toggle('hidden',!['kitchen','bar','vipbar','meat'].includes(u.role)));
+ if(u.mustChange){changeOwnPassword(true);return}
+ activateTab(['kitchen','bar','vipbar','meat'].includes(u.role)?'station':(u.role==='cashier'?'cashier':(u.role==='waiter'?'orders':'home')));
+}
+function activateTab(id){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ ['home','bank','orders','station','cashier','reports','menu','staff'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+ if(id==='home')renderHome();if(id==='bank')renderHome();if(id==='station')renderStation();if(id==='cashier')renderCashier();if(id==='reports')renderReport();if(id==='menu')renderMenu();if(id==='staff')renderStaff();
+}
+function changeOwnPassword(required=false){
+ const box=document.createElement('div');box.id='passwordChange';box.style.cssText='position:fixed;inset:0;background:#0009;z-index:10000;display:grid;place-items:center;padding:18px';
+ box.innerHTML='<div style="background:white;padding:22px;border-radius:14px;width:min(420px,100%)"><h3>'+(required?'Password መቀየር ያስፈልጋል':'Password ቀይር')+'</h3><input id="newOwnPass" type="password" placeholder="አዲስ Password" style="width:100%;margin:8px 0"><input id="newOwnPass2" type="password" placeholder="ድገም" style="width:100%;margin:8px 0"><p id="passErr" style="color:#b91c1c"></p><button id="saveOwnPass" class="primary">አስቀምጥ</button> '+(required?'':'<button id="cancelPass">ተወው</button>')+'</div>';
+ document.body.append(box);
+ const cancel=$('cancelPass');if(cancel)cancel.onclick=()=>box.remove();
+ $('saveOwnPass').onclick=()=>{let p=$('newOwnPass').value,p2=$('newOwnPass2').value;if(p.length<6||p!==p2){$('passErr').textContent='Password ቢያንስ 6 ፊደል እና ተመሳሳይ ይሁን';return}let users=readUsers();let me=users.find(x=>x.username===currentUser.username);me.password=p;me.mustChange=false;writeUsers(users);currentUser=me;box.remove();activateTab(['kitchen','bar','vipbar','meat'].includes(currentUser.role)?'station':(currentUser.role==='cashier'?'cashier':(currentUser.role==='waiter'?'orders':'home')))};
+}
+function renderStaff(){
+ const users=readUsers().filter(u=>u.role!=='admin');
+ $('staffList').innerHTML=users.map(u=>'<p><b>'+u.username+'</b> — '+u.role+' <button class="small danger" data-user="'+u.username+'">ሰርዝ</button></p>').join('')||'<p class="muted">ገና ሰራተኛ አልተፈጠረም</p>';
+ $('staffList').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(confirm(b.dataset.user+' መሰረዝ ይፈልጋሉ?')){writeUsers(readUsers().filter(u=>u.username!==b.dataset.user));renderStaff()}});
+}
+$('createStaff').onclick=()=>{let role=$('staffRole').value,username=$('staffUser').value.trim(),password=$('staffPass').value,users=readUsers();let max=role==='waiter'?15:(role==='cashier'?2:1),count=users.filter(u=>u.role===role).length;if(!username||password.length<6){alert('Username እና ቢያንስ 6 ፊደል Password ያስገቡ');return}if(count>=max){alert(role+' ከ'+max+' በላይ መፍጠር አይቻልም');return}if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){alert('ይህ Username ተይዟል');return}users.push({username,password,role,mustChange:true});writeUsers(users);$('staffUser').value='';$('staffPass').value='';renderStaff();alert('መለያው ተፈጥሯል። ሰራተኛው ሲገባ Password ይቀይራል።')};
+$('logoutBtn').onclick=()=>{currentUser=null;$('waiter').value='';activateTab('orders');showLogin()};
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+showLogin();
+
+renderItems();renderCart();renderHome();
+if(LAN_API){const ci=$('connectionInfo');if(ci)ci.textContent=lanReady?'LAN ከካሺየር ሰርቨር ጋር ተገናኝቷል። መረጃው በ2.5 ሰከንድ ይመሳሰላል።':'LAN ሰርቨር አልተገናኘም። የካሺየር ኮምፒውተሩን አስነሳ።'}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

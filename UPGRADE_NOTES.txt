@@ -1,0 +1,19 @@
+ADOT UPGRADE NOTES - 2026-12-14
+
+Implemented in this build:
+- Added Kitchen, Bar, VIP Bar, and Meat Section staff roles.
+- Added category-based routing from Food, Bar, VIP Bar, and Meat menu items to their matching station screen.
+- Added station order workflow: PENDING -> ACCEPTED -> PREPARING -> READY.
+- Added waiter READY alert when an order assigned to that waiter becomes ready.
+- Added daily waiter ranking for all waiter accounts, including zero-order accounts.
+- Removed kitchen/bar ticket printing, receipt printing, print dialogs, and print actions.
+- Improved server-side order merging so independent station progress does not overwrite another station's progress; paid and voided records remain terminal.
+- Kept the existing POS menu, orders, cashier payment, bank report, dashboard, and admin controls.
+
+Before real service:
+- Create and test each station account.
+- Add menu items under the correct categories.
+- Test with sample orders from each category on separate devices.
+- Confirm READY alerts appear on the matching waiter's device.
+- Back up adot-data.json regularly.
+- Review README.txt for LAN security limitations; this remains a trusted-private-Wi-Fi test build, not a hardened production server.
