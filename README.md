@@ -1,0 +1,2 @@
+# Adot-pos
+ADOT HOTEL POS SYSTEM
